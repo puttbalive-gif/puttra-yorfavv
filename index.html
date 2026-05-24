@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MESIN PENGHANCUR KESOMBONGAN</title>
+    <!-- Font Horror & Tech -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome untuk Icon Sosmed -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: #050505;
+            color: #ffffff;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Background dengan nuansa kuburan/halloween menggunakan CSS grafis & overlay gelap */
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(5, 5, 5, 0.7) 0%, rgba(13, 0, 0, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&q=80&w=1200') no-repeat center center;
+            background-size: cover;
+            opacity: 0.3;
+            z-index: 1;
+            mix-blend-mode: luminosity;
+        }
+
+        /* Glitch Effect untuk tema Horror/Hologram */
+        .glitch-red {
+            color: #ff0000;
+            text-shadow: 2px 2px #550000, -2px -2px #000;
+            animation: glitch-anim 2s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { text-shadow: 2px 2px #ff0000; }
+            50% { text-shadow: -2px 3px #990000; }
+            100% { text-shadow: 3px -1px #ff3333; }
+        }
+
+        /* Navigasi Utama di Bagian Atas */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.85);
+            border-bottom: 2px solid #ff0000;
+            z-index: 10;
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(255, 0, 0, 0.2);
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid #ff0000;
+            color: #ffffff;
+            padding: 10px 25px;
+            margin: 0 10px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 14pt;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 5px rgba(255, 0, 0, 0.3);
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: #ff0000;
+            color: #000000;
+            font-weight: bold;
+            box-shadow: 0 0 15px #ff0000;
+            text-shadow: none;
+        }
+
+        /* Container Slide Utama (Geser Kanan) */
+        .slider-wrapper {
+            display: flex;
+            width: 300vw;
+            height: 100vh;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 100px 40px 40px 40px;
+            text-align: center;
+            overflow-y: auto;
+        }
+
+        /* SLIDE 1: KATA-KATA */
+        .title-horror {
+            font-family: 'Creepster', cursive;
+            font-size: 32pt;
+            color: #ff0000;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+        }
+
+        .content-box {
+            background: rgba(10, 10, 10, 0.85);
+            border: 1px dashed #ffffff;
+            border-left: 5px solid #ff0000;
+            padding: 30px;
+            max-width: 800px;
+            line-height: 1.8;
+            font-size: 13pt;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+        }
+
+        .flag {
+            font-size: 18pt;
+            vertical-align: middle;
+        }
+
+        /* SLIDE 2: FOTO & PROFIL (Hologram & Mengambang) */
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .images-row {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        .img-box {
+            width: 220px;
+            height: 320px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2), inset 0 0 15px rgba(255, 255, 255, 0.1);
+            background-color: #111;
+            overflow: hidden;
+            position: relative;
+            animation: floatAnim 4s ease-in-out infinite;
+        }
+
+        /* Efek jeda animasi agar kiri & kanan tidak barengan */
+        .img-box.right {
+            animation-delay: 2s;
+            border-color: #ff0000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+
+        /* Animasi mengambang naik turun */
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Efek Hologram Scanline */
+        .img-box::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .img-box::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 0, 0, 0.5);
+            animation: scanline 3s linear infinite;
+            z-index: 3;
+            top: 0;
+        }
+
+        @keyframes scanline {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(120%);
+            opacity: 0.8;
+            display: block;
+        }
+
+        .bio-box {
+            background: rgba(15, 5, 5, 0.9);
+            border: 1px solid #ff0000;
+            padding: 25px;
+            width: 100%;
+            max-width: 600px;
+            text-align: left;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.1);
+        }
+
+        .bio-item {
+            font-size: 14pt;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #333;
+            padding-bottom: 5px;
+        }
+
+        .bio-item span {
+            color: #ff0000;
+            font-weight: bold;
+        }
+
+        .bio-footer {
+            margin-top: 15px;
+            font-size: 11pt;
+            text-align: center;
+            color: #cccccc;
+        }
+
+        /* SLIDE 3: LINK SOSIAL MEDIA */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .hologram-card {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid #ffffff;
+            padding: 20px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 16pt;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+        }
+
+        /* Garis Hologram Card */
+        .hologram-card::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .hologram-card:hover::after {
+            left: 100%;
+        }
+
+        /* Customizing per Sosmed sesuai permintaan */
+        .hologram-card.whatsapp-card {
+            border-color: #25D366;
+            box-shadow: 0 0 10px rgba(37, 211, 102, 0.2);
+        }
+        .hologram-card.whatsapp-card:hover {
+            background: #25D366;
+            color: #000000;
+            box-shadow: 0 0 25px #25D366;
+        }
+
+        .hologram-card.telegram-card {
+            border-color: #0088cc;
+            box-shadow: 0 0 10px rgba(0, 136, 204, 0.2);
+        }
+        .hologram-card.telegram-card:hover {
+            background: #0088cc;
+            color: #ffffff;
+            box-shadow: 0 0 25px #0088cc;
+        }
+
+        .hologram-card.tiktok-card {
+            border-color: #ff0050;
+            box-shadow: 0 0 10px rgba(255, 0, 80, 0.2);
+        }
+        .hologram-card.tiktok-card:hover {
+            background: #ff0050;
+            color: #ffffff;
+            box-shadow: 0 0 25px #ff0050;
+        }
+
+        .hologram-card i {
+            font-size: 24pt;
+            margin-right: 20px;
+            width: 40px;
+            text-align: center;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff0000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <!-- Navigasi Utama -->
+    <nav>
+        <button class="nav-btn active" onclick="goToSlide(0)" id="btn-0">Duck Porte</button>
+        <button class="nav-btn" onclick="goToSlide(1)" id="btn-1">Lil Porte</button>
+        <button class="nav-btn" onclick="goToSlide(2)" id="btn-2">Last Porte</button>
+    </nav>
+
+    <!-- Wrapper Slider Kanan -->
+    <div class="slider-wrapper" id="sliderWrapper">
+        
+        <!-- SLIDE 1 -->
+        <div class="slide">
+            <h1 class="title-horror glitch-red">WELCOME TO MESIN PENGHANCUR KESOMBONGAN</h1>
+            <div class="content-box">
+                <p style="font-size: 16pt; color: #ff0000; font-weight: bold; margin-bottom: 15px;">GW PUTTRA <span class="flag">🇩🇰</span></p>
+                <p style="margin-bottom: 20px; text-align: justify;">
+                    Dan gw org yg paling tidak suka dengan ke semena semenaan ya itu menindas org lemah, menindas org yg miskin / terpuruk hanya karna kau lebih kaya ataupun lebih berkuasa.
+                </p>
+                <p style="border-top: 1px solid #ff0000; padding-top: 15px; text-align: justify; color: #ffcccc;">
+                    Dan satu lagi jika kamu hanya bisa menyombongkan skill temen / orang lain maka jangan pernah meninggi di depanku karna gw bisa lebih dri apa yga kau sebutin.
+                </p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide">
+            <div class="profile-container">
+                <div class="images-row">
+                    <!-- Foto Kiri -->
+                    <div class="img-box left">
+                        <!-- Diset otomatis untuk memuat aset lokal / gambar statis yang diunggah -->
+                        <img src="IMG_20260514_183250_196.jpg" alt="Puttra Photo 1" onerror="this.src='https://via.placeholder.com/220x320/111111/ffffff?text=Puttra+1'">
+                    </div>
+                    <!-- Foto Kanan -->
+                    <div class="img-box right">
+                        <img src="IMG_20260516_182828_203.jpg" alt="Puttra Photo 2" onerror="this.src='https://via.placeholder.com/220x320/111111/ff0000?text=Puttra+2'">
+                    </div>
+                </div>
+                
+                <div class="bio-box">
+                    <div class="bio-item"><span>NAME :</span> puttra yourfav</div>
+                    <div class="bio-item"><span>AGE :</span> 20</div>
+                    <div class="bio-item"><span>FROM :</span> made in indonesian</div>
+                    <div class="bio-footer">
+                        gw programer pemula dan gw hanya berusaha semaksimal mungkin untuk berkembang ☠️
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide">
+            <h2 class="glitch-red" style="font-size: 22pt; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 3px;">All My Social Media</h2>
+            <div class="links-container">
+                <!-- WhatsApp Group Link -->
+                <a href="https://chat.whatsapp.com/DjrfX7WNaJ7F6UXRdzpJIw?s=cl&p=a&mlu=0" target="_blank" class="hologram-card whatsapp-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WHATSAPP</span>
+                </a>
+                
+                <!-- Telegram Link -->
+                <a href="https://t.me/zienntrezz" target="_blank" class="hologram-card telegram-card">
+                    <i class="fab fa-telegram-plane"></i>
+                    <span>TELEGRAM</span>
+                </a>
+                
+                <!-- TikTok Link -->
+                <a href="https://www.tiktok.com/@gw.puttra.bray?_r=1&_t=ZS-96dNRGTfqUh" target="_blank" class="hologram-card tiktok-card">
+                    <i class="fab fa-tiktok"></i>
+                    <span>TIKTOK</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function goToSlide(slideIndex) {
+            // Geser wrapper ke kanan sesuai index slide (0, 1, 2)
+            const slider = document.getElementById('sliderWrapper');
+            slider.style.transform = `translateX(-${slideIndex * 100}vw)`;
+            
+            // Perbarui class active pada tombol navigasi
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach((btn, index) => {
+                if(index === slideIndex) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
